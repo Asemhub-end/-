@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Облачные технологии для бизнеса</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    color: #fff;
+    scroll-behavior: smooth;
+    background: #0f2027;
+}
+
+/* Header */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    z-index: 1000;
+}
+header h1 { color: #00ffff; }
+nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+nav a:hover { color: #00ffff; }
+
+/* Sections */
+section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 20px;
+}
+
+/* Параллакс фон */
+.parallax {
+    position: absolute;
+    top:0;
+    left:0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    z-index: -1;
+    filter: brightness(0.7);
+}
+
+h2 { font-size: 3em; color: #00ffff; margin-bottom: 20px; }
+p { font-size: 1.2em; max-width: 800px; margin-bottom: 30px; }
+
+/* Cards */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.card {
+    background: rgba(0,255,255,0.1);
+    border-radius: 15px;
+    padding: 20px;
+    width: 300px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    transform: translateY(50px);
+    opacity: 0;
+    animation: fadeUp 0.8s forwards;
+}
+
+.card:nth-child(1){ animation-delay: 0.2s; }
+.card:nth-child(2){ animation-delay: 0.4s; }
+.card:nth-child(3){ animation-delay: 0.6s; }
+
+@keyframes fadeUp {
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+    background: rgba(0,255,255,0.2);
+}
+
+/* Buttons */
+.buttons a {
+    display: inline-block;
+    margin: 10px;
+    padding: 12px 25px;
+    color: #0f2027;
+    background: #00ffff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.buttons a:hover {
+    background: #00b7b7;
+    color: #fff;
+}
+
+/* Icons list */
+ul.icons {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+ul.icons li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 1em;
+}
+
+ul.icons img {
+    width: 60px;
+    margin-bottom: 10px;
+}
+
+/* FAQ */
+.faq {
+    max-width: 800px;
+    text-align: left;
+    margin: 0 auto 50px auto;
+}
+
+.faq h4 {
+    cursor: pointer;
+    margin: 10px 0;
+    background: rgba(0,255,255,0.1);
+    padding: 10px;
+    border-radius: 8px;
+    transition: background 0.3s;
+}
+
+.faq h4:hover {
+    background: rgba(0,255,255,0.2);
+}
+
+.faq p {
+    display: none;
+    padding: 5px 15px 10px 15px;
+}
+
+/* Video */
+.video-container {
+    position: relative;
+    width: 80%;
+    max-width: 800px;
+    padding-bottom: 56.25%;
+    height: 0;
+    margin: 30px 0;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Chart */
+canvas {
+    max-width: 400px;
+    margin: 20px auto;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Облачные технологии</h1>
+    <nav>
+        <a href="#about">О проекте</a>
+        <a href="#services">Сервисы</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Контакты</a>
+    </nav>
+</header>
+
+<!-- О проекте -->
+<section id="about">
+    <div class="parallax" style="background-image: url('https://cdn.pixabay.com/photo/2017/06/26/22/26/server-2441476_1280.jpg');"></div>
+    <h2>О проекте</h2>
+    <p>Облачные технологии позволяют бизнесу масштабироваться, снижать затраты и обеспечивать надежность данных. Решения подходят для компаний любого размера.</p>
+    <ul class="icons">
+        <li><img src="https://cdn-icons-png.flaticon.com/512/1087/1087842.png"><span>Доступ из любой точки</span></li>
+        <li><img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png"><span>Защита данных</span></li>
+        <li><img src="https://cdn-icons-png.flaticon.com/512/1015/1015184.png"><span>Масштабирование ресурсов</span></li>
+        <li><img src="https://cdn-icons-png.flaticon.com/512/1239/1239329.png"><span>Экономия затрат</span></li>
+    </ul>
+
+    <canvas id="chart"></canvas>
+</section>
+
+<!-- Сервисы -->
+<section id="services">
+    <div class="parallax" style="background-image: url('https://cdn.pixabay.com/photo/2018/05/08/08/57/technology-3389910_1280.jpg');"></div>
+    <h2>Сервисы</h2>
+    <div class="cards">
+        <div class="card">
+            <img src="https://www.cloud4y.ru/upload/medialibrary/b2e/840px_BLOG_min_3.jpg" alt="Google Cloud">
+            <h3>Google Cloud</h3>
+            <p>Надежная инфраструктура, аналитика и масштабируемые сервисы для вашего бизнеса.</p>
+        </div>
+        <div class="card">
+            <img src="https://www.cta.ru/images/online/Microsoft-%D0%BF%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%BE%D0%B2%D0%B0%D0%BB%D0%B0-%D0%B2-%D0%A7%D0%B6%D0%B0%D0%BE%D1%86%D0%B8%D0%BD%D0%B5-%C2%AB%D0%98%D0%BD%D0%BA%D1%83%D0%B1%D0%B0%D1%82%D0%BE%D1%80-%D0%BE%D0%B1%D0%BB%D0%B0%D1%87%D0%BD%D1%8B%D1%85-%D0%B8-%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D1%8B%D1%85-%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B9%C2%BB-1.jpg" alt="KyrgyzCloud">
+            <h3>KyrgyzCloud</h3>
+            <p>Местные облачные решения с поддержкой и оптимизацией для региональных компаний.</p>
+        </div>
+        <div class="card">
+            <img src="https://bitraid.ru/wp-content/uploads/2022/07/scale_1200-1024x768.jpg" alt="Безопасность">
+            <h3>Безопасность</h3>
+            <p>Полная защита данных, резервные копии и шифрование информации.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+    <div class="parallax" style="background-image: url('https://cdn.pixabay.com/photo/2016/11/29/03/53/business-1869234_1280.jpg');"></div>
+    <h2>Часто задаваемые вопросы</h2>
+    <div class="faq">
+        <h4>Что такое облачные технологии?</h4>
+        <p>Облачные технологии — это способ хранения и обработки данных на удалённых серверах через интернет, без необходимости локального оборудования.</p>
+
+        <h4>Почему облако безопаснее локального сервера?</h4>
+        <p>Провайдеры облака используют резервное копирование, шифрование и защиту от атак, что повышает безопасность по сравнению с обычным сервером.</p>
+
+        <h4>Могу ли я использовать облако для небольшого бизнеса?</h4>
+        <p>Да, облако подходит для компаний любого размера: можно начать с минимальных ресурсов и масштабировать при росте бизнеса.</p>
+    </div>
+</section>
+
+<!-- Видео -->
+<section id="video">
+    <h2>Видео о работе облака</h2>
+    <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/8T5XHg6qBHA" frameborder="0" allowfullscreen></iframe>
+    </div>
+</section>
+
+<!-- Контакты -->
+<section id="contact">
+    <div class="parallax" style="background-image: url('https://s.gd.ru/images/articles/11071/shutterstock_91647581-3-1024x7515546.jpg');"></div>
+    <h2>Связаться с автором</h2>
+    <div class="buttons">
+        <a href="https://cloud.google.com/" target="_blank">Google Cloud</a>
+        <a href="https://kyrgyzcloud.kg/" target="_blank">KyrgyzCloud</a>
+        <a href="#faq">Подробнее о безопасности</a>
+        <a href="mailto:your-email@example.com">Связаться с автором</a>
+    </div>
+</section>
+
+<!-- Chart.js для диаграммы -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('chart').getContext('2d');
+const myChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Безопасность', 'Масштабирование', 'Экономия', 'Доступность'],
+        datasets: [{
+            data: [30, 25, 20, 25],
+            backgroundColor: ['#00ffff','#009999','#00b7b7','#66ffff']
+        }]
+    },
+    options: {
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: { color: '#fff' }
+            }
+        }
+    }
+});
+
+// FAQ toggle
+document.querySelectorAll('.faq h4').forEach(item=>{
+    item.addEventListener('click', ()=>{
+        const p = item.nextElementSibling;
+        p.style.display = p.style.display === 'block' ? 'none' : 'block';
+    });
+});
+</script>
+
+</body>
+</html>
